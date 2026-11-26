@@ -1,0 +1,13 @@
+{
+  "FahrtenbuchDialog.tsx": {
+    "fahrer_vorname": "z. B. Anna",
+    "fahrer_nachname": "z. B. Müller",
+    "mitfahrer_vorname": "z. B. Jonas",
+    "mitfahrer_nachname": "z. B. Schmidt",
+    "datum": "Wann war die Fahrt?",
+    "entfernung_km": "z. B. 25",
+    "gefahrene_km": "z. B. 28",
+    "kontakt_email": "z. B. anna@beispiel.de",
+    "grund_bemerkung": "Anlass der Fahrt"
+  }
+}

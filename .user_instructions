@@ -1,0 +1,3 @@
+Erstelle eine Anwendung, mit der ein Fahrtenbuch geführt werden kann. Dafür benötigte Felder sind beispielsweise: Fahrer*, Mitfahrer, Datum*, Art der Fahrt*, Von*, Nach, Entfernung (km), Kontakt E-Mail*, Grund/Bemerkung. 
+
+Die Bedienung soll sehr einfach sein und die geographischen Koordinaten sollen mithilfe eines einzigen Buttons in die richtigen Felder geschrieben werden. Die Entfernungsberechnung soll automatisch erfolgen. Die tatsächlich gefahrenen Kilometer können direkt aus einem Foto des Tachometer entnommen werden.

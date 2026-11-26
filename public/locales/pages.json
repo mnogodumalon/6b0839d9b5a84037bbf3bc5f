@@ -1,0 +1,29 @@
+{
+  "pages": {
+    "en": {
+      "Alle {0} anzeigen": "Show all {0}",
+      "Alles vollständig — jede Fahrt hat Foto und Kilometer.": "All complete — every trip has a photo and kilometers.",
+      "Art der Fahrt": "Trip type",
+      "Dein Fahrtenbuch ist noch leer.": "Your logbook is still empty.",
+      "Fahrten je Art der Fahrt": "Trips by trip type",
+      "Foto": "Photo",
+      "Gefahrene km fehlen": "Kilometers driven missing",
+      "Keine Fahrt passt zu diesem Filter.": "No trip matches this filter.",
+      "Kilometer": "Kilometers",
+      "Neue Fahrt erfassen": "Record new trip",
+      "Neueste Fahrten": "Latest trips",
+      "Noch keine Fahrt im Buch — erfasse die erste.": "No trips in the logbook yet — record the first one.",
+      "Ohne Tacho-Foto": "No odometer photo",
+      "Ohne gefahrene km": "No kilometers driven",
+      "Tacho-Foto fehlt": "Odometer photo missing",
+      "Tachometer-Foto hinzufügen": "Add odometer photo",
+      "Unvollständige Fahrten": "Incomplete trips",
+      "Weniger anzeigen": "Show less",
+      "Zuletzt unterwegs: {0}. Alle Fahrten sind vollständig dokumentiert.": "Last on the road: {0}. All trips are fully documented.",
+      "Zuletzt unterwegs: {0}. Bei {1} fehlen noch Tacho-Foto oder gefahrene Kilometer.": "Last on the road: {0}. {1} still missing odometer photo or kilometers driven.",
+      "km offen": "km open",
+      "{0} km gefahren": "{0} km driven"
+    }
+  },
+  "v": 1
+}

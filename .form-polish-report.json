@@ -1,0 +1,12 @@
+{
+  "entities": {
+    "Fahrtenbuch": {
+      "placeholders_set": 9,
+      "defaults_keys": [
+        "datum"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da keine Datumspaare oder Preise über Lookups vorhanden sind und die beiden Kilometerwerte unabhängig erfasst werden."
+    }
+  }
+}

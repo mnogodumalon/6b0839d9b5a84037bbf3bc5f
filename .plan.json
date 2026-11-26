@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Du bekommst ein einfaches digitales Fahrtenbuch. Jede Fahrt wird mit Fahrer, optional Mitfahrer, Datum, Art der Fahrt (Dienstfahrt, Privatfahrt, Fahrt zur Arbeit), Start, Ziel, Entfernung, Kontakt E-Mail und Bemerkung erfasst. Die Standorte Von und Nach werden mit je einem Button per Koordinaten gefüllt, die Entfernung wird automatisch berechnet. Die tatsächlich gefahrenen Kilometer werden aus einem Tachometer-Foto ausgelesen.",
+    "outside_users": [],
+    "roles": [
+      "Fahrer",
+      "Fuhrparkverwalter"
+    ],
+    "main_tasks": [
+      "Fahrt erfassen",
+      "Standort per Button übernehmen",
+      "Entfernung automatisch berechnen",
+      "Kilometer aus Tachometer-Foto auslesen",
+      "Fahrten auswerten und exportieren"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Fahrer",
+        "role": "standard",
+        "apps": [
+          "fahrtenbuch"
+        ]
+      },
+      {
+        "persona": "Fuhrparkverwalter",
+        "role": "datenverarbeitung",
+        "apps": [
+          "fahrtenbuch"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "fahrt-erfassen",
+      "label": {
+        "de": "Fahrt erfassen",
+        "en": "Record a trip"
+      },
+      "description": "Eine Fahrt mit Fahrer, Datum, Art der Fahrt, Start und Ziel erfassen. Die Standorte werden per Button übernommen, die Entfernung wird danach automatisch berechnet.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "fahrtenbuch",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "fahrer_vorname": "user",
+            "fahrer_nachname": "user",
+            "mitfahrer_vorname": "user",
+            "mitfahrer_nachname": "user",
+            "datum": "user",
+            "art_der_fahrt": "user",
+            "von": "user",
+            "nach": "user",
+            "kontakt_email": "user",
+            "grund_bemerkung": "user",
+            "tacho_foto": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [
+        "fahrtenbuch.nach",
+        "fahrtenbuch.tacho_foto",
+        "fahrtenbuch.von"
+      ],
+      "brief": "# Flow `fahrt-erfassen` — Fahrt erfassen\nEine Fahrt mit Fahrer, Datum, Art der Fahrt, Start und Ziel erfassen. Die Standorte werden per Button übernommen, die Entfernung wird danach automatisch berechnet.\n\n## Your hook — import it, never rebuild what it owns\n`import { useFahrtErfassenFlow } from '@/lib/journey/flows/FahrtErfassen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Fahrer mit Vor- und Nachname und Kontakt E-Mail eintragen\n2. Optional Mitfahrer eintragen\n3. Datum und Art der Fahrt wählen\n4. Start (Von) per Button mit den aktuellen Koordinaten füllen\n5. Ziel (Nach) per Button mit den Koordinaten füllen\n6. Optional Grund oder Bemerkung eintragen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `fahrtenbuch`:\n    - `fahrer_vorname`: the user enters it (bind it through the layer: form.field/…)\n    - `fahrer_nachname`: the user enters it (bind it through the layer: form.field/…)\n    - `mitfahrer_vorname`: the user enters it (bind it through the layer: form.field/…)\n    - `mitfahrer_nachname`: the user enters it (bind it through the layer: form.field/…)\n    - `datum`: the user enters it (bind it through the layer: form.field/…)\n    - `art_der_fahrt`: the user enters it (bind it through the layer: form.field/…)\n    - `von`: the user enters it (bind it through the layer: form.field/…) — **REQUIRED in this flow** (mark it required and validate it before the step advances, whatever the app's base view says): tool `entfernung-berechnen` → `entfernung_km`, tool `entfernung-neu-berechnen` → `entfernung_km` cannot be built without it\n    - `nach`: the user enters it (bind it through the layer: form.field/…) — **REQUIRED in this flow** (mark it required and validate it before the step advances, whatever the app's base view says): tool `entfernung-berechnen` → `entfernung_km`, tool `entfernung-neu-berechnen` → `entfernung_km` cannot be built without it\n    - `kontakt_email`: the user enters it (bind it through the layer: form.field/…)\n    - `grund_bemerkung`: the user enters it (bind it through the layer: form.field/…)\n    - `tacho_foto`: the user enters it (bind it through the layer: form.field/…) — **REQUIRED in this flow** (mark it required and validate it before the step advances, whatever the app's base view says): tool `tacho-km-auslesen` → `gefahrene_km` cannot be built without it\n\n## Success page\n- shows: `fahrtenbuch.datum`, `fahrtenbuch.von`, `fahrtenbuch.nach`, `fahrtenbuch.entfernung_km`\n- next flows to offer: `tachometer-foto-hinzufuegen`\n\n## Never write these — another flow or a tool owns them\n- `fahrtenbuch.entfernung_km` (owner: tool `entfernung-berechnen`)\n- `fahrtenbuch.gefahrene_km` (owner: tool `tacho-km-auslesen`)\n"
+    },
+    {
+      "slug": "tachometer-foto-hinzufuegen",
+      "label": {
+        "de": "Tachometer-Foto hinzufügen",
+        "en": "Add odometer photo"
+      },
+      "description": "Zu einer Fahrt das Foto des Tachometers hochladen. Die tatsächlich gefahrenen Kilometer werden danach automatisch aus dem Foto gelesen.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "fahrtenbuch",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "tacho_foto": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `tachometer-foto-hinzufuegen` — Tachometer-Foto hinzufügen\nZu einer Fahrt das Foto des Tachometers hochladen. Die tatsächlich gefahrenen Kilometer werden danach automatisch aus dem Foto gelesen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useTachometerFotoHinzufuegenFlow } from '@/lib/journey/flows/TachometerFotoHinzufuegen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `fahrtenbuch`: `{...flow.picks.fahrtenbuch.select} {...flow.pick('fahrtenbuch')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Fahrt ohne Tachometer-Foto auswählen\n2. Foto des Tachometers hochladen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `fahrtenbuch`:\n    - `tacho_foto`: the user enters it (bind it through the layer: form.field/…) — **REQUIRED in this flow** (mark it required and validate it before the step advances, whatever the app's base view says): tool `tacho-km-auslesen` → `gefahrene_km` cannot be built without it\n\n## Reads\n- `fahrtenbuch` columns datum, fahrer_nachname, von, nach, entfernung_km\n\n## Success page\n- shows: `fahrtenbuch.tacho_foto`, `fahrtenbuch.gefahrene_km`\n\n## Never write these — another flow or a tool owns them\n- `fahrtenbuch.fahrer_vorname` (owner: intent `fahrt-erfassen`)\n- `fahrtenbuch.fahrer_nachname` (owner: intent `fahrt-erfassen`)\n- `fahrtenbuch.mitfahrer_vorname` (owner: intent `fahrt-erfassen`)\n- `fahrtenbuch.mitfahrer_nachname` (owner: intent `fahrt-erfassen`)\n- `fahrtenbuch.datum` (owner: intent `fahrt-erfassen`)\n- `fahrtenbuch.art_der_fahrt` (owner: intent `fahrt-erfassen`)\n- `fahrtenbuch.von` (owner: intent `fahrt-erfassen`)\n- `fahrtenbuch.nach` (owner: intent `fahrt-erfassen`)\n- `fahrtenbuch.kontakt_email` (owner: intent `fahrt-erfassen`)\n- `fahrtenbuch.grund_bemerkung` (owner: intent `fahrt-erfassen`)\n- `fahrtenbuch.entfernung_km` (owner: tool `entfernung-berechnen`)\n- `fahrtenbuch.gefahrene_km` (owner: tool `tacho-km-auslesen`)\n"
+    }
+  ],
+  "public_pages": [],
+  "tools": [
+    {
+      "id": "entfernung-berechnen",
+      "purpose": "Berechnet aus den Koordinaten von Von und Nach die Entfernung in Kilometern. Läuft bei jeder Änderung der Fahrt und rechnet nur, wenn beide Standorte gefüllt sind und die Entfernung noch fehlt."
+    },
+    {
+      "id": "entfernung-neu-berechnen",
+      "purpose": "Berechnet die Entfernung neu, wenn Von oder Nach nachträglich geändert wurde. Prüft im Code, ob sich die Koordinaten gegenüber der berechneten Entfernung geändert haben."
+    },
+    {
+      "id": "tacho-km-auslesen",
+      "purpose": "Liest per Sprachmodell die tatsächlich gefahrenen Kilometer aus dem Tachometer-Foto. Läuft bei jeder Änderung und arbeitet nur, wenn ein Foto vorhanden und die gefahrenen Kilometer noch leer sind."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Fahrten ansehen, suchen und sortieren",
+      "feature": "search_filter"
+    },
+    {
+      "wish": "Fahrt einfach erfassen und bearbeiten",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Fahrten als Tabelle exportieren",
+      "feature": "csv_json_export"
+    },
+    {
+      "wish": "Auswertung nach Art der Fahrt",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {
+    "fahrtenbuch": {
+      "fahrer_vorname": "intent:fahrt-erfassen",
+      "fahrer_nachname": "intent:fahrt-erfassen",
+      "mitfahrer_vorname": "intent:fahrt-erfassen",
+      "mitfahrer_nachname": "intent:fahrt-erfassen",
+      "datum": "intent:fahrt-erfassen",
+      "art_der_fahrt": "intent:fahrt-erfassen",
+      "von": "intent:fahrt-erfassen",
+      "nach": "intent:fahrt-erfassen",
+      "kontakt_email": "intent:fahrt-erfassen",
+      "grund_bemerkung": "intent:fahrt-erfassen",
+      "tacho_foto": "intent:tachometer-foto-hinzufuegen",
+      "entfernung_km": "tool:entfernung-neu-berechnen",
+      "gefahrene_km": "tool:tacho-km-auslesen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Neueste Fahrten",
+      "Fahrten je Art der Fahrt",
+      "Fahrten ohne Tachometer-Foto oder gefahrene Kilometer"
+    ],
+    "hints": [
+      "Neue Fahrt schnell erfassen",
+      "Entfernung und gefahrene Kilometer im Blick"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}
