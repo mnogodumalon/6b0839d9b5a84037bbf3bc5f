@@ -20,6 +20,7 @@
 import type { ComponentType } from 'react';
 
 // <custom:intent-imports>
+import { IconRoute, IconCamera } from '@tabler/icons-react';
 // </custom:intent-imports>
 
 export interface IntentLink {
@@ -42,6 +43,8 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
+  { path: '/intents/fahrt-erfassen', label: { de: 'Fahrt erfassen', en: 'Record a trip' }, icon: IconRoute, description: 'Fahrt mit Fahrer, Datum, Art, Start und Ziel erfassen' },
+  { path: '/intents/tachometer-foto-hinzufuegen', label: { de: 'Tachometer-Foto hinzufügen', en: 'Add odometer photo' }, icon: IconCamera, description: 'Tachometer-Foto zu einer Fahrt hochladen' },
   // </custom:intents>
 ];
 
@@ -52,7 +55,7 @@ export const INTENTS: IntentLink[] = [
  * purpose — a scaffold update resets it to false (self-healing if Phase 2
  * never ran).
  */
-export const INTENTS_PENDING = true;
+export const INTENTS_PENDING = false;
 
 /**
  * When the Phase-1 bundle was deployed (ISO, set by the service together with
